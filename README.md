@@ -119,23 +119,26 @@ Install program Rstudio dari https://posit.co/downloads dan R dari https://cran.
     tabel_spesies %>% filter(n_IE==max(n_IE)) #tertinggi
     tabel_spesies %>% filter(n_IE==min(n_IE)) #terendah
     ```
-
+    
 19. Memunculkan data perolehan Independent Event dari tiap jenis satwa  
     ```r
     tabel_spesies %>% arrange(n_IE) #data kecil ke gede
     tabel_spesies %>% arrange(desc(n_IE)) #data gede ke kecil
     ```
-
+    ![Tampilan output](images/Step%20no%2018.png)
+    
 20. Kalo pengen tau sebaran tiap spesies ada di camera trap mana aja
     ```r
     ie_semua <- ct2026 %>% filter(!is.na(CommonName), CommonName != "") %>% distinct(CommonName, Folder) %>% group_by(CommonName) %>% summarise(jumlah_station = n(), daftar_station = paste(sort(unique(Folder)), collapse = ", "), .groups = "drop") %>% arrange(CommonName)
     print(ie_semua)
     ```
-
-21. Memunculkan data perolehan Independent Event di tiap camera trap
+    ![Tampilan output](images/Step%20no%2019.png)
+    
+22. Memunculkan data perolehan Independent Event di tiap camera trap
     ```r
     ie_lokasi <- ct2026 %>% filter(!is.na(CommonName),!(CommonName %in% c("Manusia", "Blank", ""))) %>% group_by(Folder) %>% summarise(n_video = n(), n_IE = sum(`Independent Event`, na.rm = TRUE), .groups = "drop") %>% arrange(desc(n_IE))
     print(ie_lokasi)
     ```
+    ![Tampilan output](images/Step%20no%2020.png)
     
 Selesai. Lanjut pindah data ke gsheet dan bikin laporan.
