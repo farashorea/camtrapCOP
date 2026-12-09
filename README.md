@@ -81,14 +81,18 @@ Install program Rstudio dari https://posit.co/downloads dan R dari https://cran.
 
 13. Sortir multikolom:  
     Klik salah satu cell  
-    Home > Sort > Custom > isi dan add level
+    Home > Sort > Custom > isi dan add level  
+    Urutkan data dengan urutan seperti ini:  
+    `Date`: Oldest to Newest  
+    `CommonName`: A to Z  
+    `Folder`: A to Z  
 
-14. Formula untuk mengisi kolom Independent Event:  
+15. Formula untuk mengisi kolom Independent Event:  
     `=IF(A2<>A1;1;IF(J2<>J1;1;IF((C2+E2)-(C1+E1)>1/24;1;0)))`  
     Cara baca: jika nama lokasi berbeda, maka IE; jika spesies berbeda, maka IE; jika selisih waktu dengan rekaman sebelumnya > 1 jam, maka IE; selain itu, bukan IE.  
     Tarik formula itu sampai baris data terakhir agar otomatis terisi.
 
-15. Check re-check Independent Event di Rstud  
+16. Check re-check Independent Event di Rstud  
     ```r
     setwd("D://COP//Siranggas")
     ct2026 <- read_excel("CT ACH 2026 Sep Okt.xlsx", sheet = "Sep")
@@ -100,12 +104,12 @@ Install program Rstudio dari https://posit.co/downloads dan R dari https://cran.
     subset(ct2026, `CommonName`== "Blank", select = `Date`)
     ```
 
-16. Ada taksa apa aja yang terdeteksi IE-nya?  
+17. Ada taksa apa aja yang terdeteksi IE-nya?  
     ```r
     unique(ct2026$CommonName)
     ```
 
-17. Eliminasi hasil Blank dan Manusia  
+18. Eliminasi hasil Blank dan Manusia  
     ```r
     tabel_spesies <- ct2026 %>% subset(`Taxa`=="Mammal") %>% group_by(CommonName) %>% summarise(n_video = n(), n_IE = sum(`Independent Event`))
     ct2026 %>% subset(`Taxa`=="Mammal") %>% group_by(`CommonName`) %>% summarise(n_video = n(), n_IE = sum(`Independent Event`))
@@ -116,18 +120,18 @@ Install program Rstudio dari https://posit.co/downloads dan R dari https://cran.
     tabel_spesies %>% filter(n_IE==min(n_IE)) #terendah
     ```
 
-18. Memunculkan data perolehan Independent Event dari tiap jenis satwa  
+19. Memunculkan data perolehan Independent Event dari tiap jenis satwa  
     ```r
     tabel_spesies %>% arrange(n_IE) #data kecil ke gede
     tabel_spesies %>% arrange(desc(n_IE)) #data gede ke kecil
     ```
 
-19. Kalo pengen tau sebaran suatu spesies ada di camera trap mana aja
+20. Kalo pengen tau sebaran suatu spesies ada di camera trap mana aja
     ```r
     lokasiBeruk <- ct2026 %>% subset(`CommonName`=="Beruk", select = `Folder`) %>% distinct()
     ```
 
-20. Memunculkan data perolehan Independent Event di tiap camera trap
+21. Memunculkan data perolehan Independent Event di tiap camera trap
     ```r
     ie_lokasi <- ct2026 %>% filter(!is.na(CommonName),!(CommonName %in% c("Manusia", "Blank", ""))) %>% group_by(Folder) %>% summarise(n_video = n(), n_IE = sum(`Independent Event`, na.rm = TRUE), .groups = "drop") %>% arrange(desc(n_IE))
     print(ie_lokasi)
