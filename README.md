@@ -21,7 +21,15 @@ Install program Rstudio dari https://posit.co/downloads dan R dari https://cran.
 
 4. Panggil packages yang akan diperlukan selama menulis script
    ```r
-   library(c("camtrapR",""exiftoolr", "openxlsx","writexl","dplyr","tidyr","readxl","tidyverse","lubridate"))
+   library(camtrapR)  
+   library(exiftoolr)
+   library(openxlsx)
+   library(writexl)
+   library(dplyr)
+   library(tidyr)
+   library(readxl)
+   library(tidyverse)
+   library(lubridate)  
    ```
 
 5. Panggil folder yang akan diekstrak metadata tiap filenya  
