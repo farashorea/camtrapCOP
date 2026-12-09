@@ -126,9 +126,10 @@ Install program Rstudio dari https://posit.co/downloads dan R dari https://cran.
     tabel_spesies %>% arrange(desc(n_IE)) #data gede ke kecil
     ```
 
-20. Kalo pengen tau sebaran suatu spesies ada di camera trap mana aja
+20. Kalo pengen tau sebaran tiap spesies ada di camera trap mana aja
     ```r
-    lokasiBeruk <- ct2026 %>% subset(`CommonName`=="Beruk", select = `Folder`) %>% distinct()
+    ie_semua <- ct2026 %>% filter(!is.na(CommonName), CommonName != "") %>% distinct(CommonName, Folder) %>% group_by(CommonName) %>% summarise(jumlah_station = n(), daftar_station = paste(sort(unique(Folder)), collapse = ", "), .groups = "drop") %>% arrange(CommonName)
+    print(ie_semua)
     ```
 
 21. Memunculkan data perolehan Independent Event di tiap camera trap
