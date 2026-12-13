@@ -39,8 +39,10 @@ Install program Rstudio dari https://posit.co/downloads, R dari https://cran.r-p
    list.files("F:/CT Pendataan Fauna SM. Siranggas/Oktober")
    ```
    Sesuaikan folder path dengan lokasi aktual di laptop masing-masing ya
+   Klik kanan folder, pilih Copy path  
+   ![Cara copy path file](images/Copy%20path%file.png)
    
-6. Mulai ekstraksi metadata tiap file  
+7. Mulai ekstraksi metadata tiap file  
    ```r
    exif_read(list.files("F:/CT Pendataan Fauna SM. Siranggas/Oktober", full.names = TRUE, recursive = TRUE)[1])
    metadata_all <- exif_read(file_list)
@@ -48,14 +50,14 @@ Install program Rstudio dari https://posit.co/downloads, R dari https://cran.r-p
    View(metadata_all)
    ```
 
-7. Pilih kolom yang esensial  
+8. Pilih kolom yang esensial  
    Ada banyak kolom kategori metadata. Pilih beberapa kolom yang penting untuk analisis seperti: Folder (menunjukkan unit camera trap/lokasinya), FileName (untuk nyocokin tiap video ntar), FileCreateDate (waktu kapan video direkam), dan Duration
    ```r
    metadata_clean <- metadata_all %>% mutate(Folder = basename(Directory))
    metadata_clean <- metadata_clean %>% select(Folder, FileName, FileCreateDate, Duration)
    ```
 
-8. Pisahkan kolom tanggal dan waktu
+9. Pisahkan kolom tanggal dan waktu
    ```r
    metadata_clean <- metadata_clean %>% separate(col = FileCreateDate, into = c("Tanggal", "Waktu_Lengkap"), sep = " ", extra = "drop") %>% mutate(Tanggal = gsub(":", "-", Tanggal), Waktu = substr(Waktu_Lengkap, 1, 8)) %>% select(-Waktu_Lengkap)
    head(metadata_clean)
@@ -63,7 +65,7 @@ Install program Rstudio dari https://posit.co/downloads, R dari https://cran.r-p
    ```
    Wow, jadi rapi kan?
 
-9. Menambahkan sheet baru di file Excel yang sudah ada (kalau mau ngupdate data pengamatan)  
+10. Menambahkan sheet baru di file Excel yang sudah ada (kalau mau ngupdate data pengamatan)  
    ```r
    file_excel <- "F:/CT Pendataan Fauna SM. Siranggas/CT ACH 2026.xlsx"
    wb <- loadWorkbook(file_excel)
@@ -75,19 +77,19 @@ Install program Rstudio dari https://posit.co/downloads, R dari https://cran.r-p
    ```
    Sudah jadi sheet baru berisi kolom yang sudah disortir.
 
-10. Lengkapi sheet dengan kolom lain sesuai sheet bulan sebelumnya  
+11. Lengkapi sheet dengan kolom lain sesuai sheet bulan sebelumnya  
     `Date_In (F)` dan `Date_Out (G)`: untuk mendapatkan `Active_Day`  
     Formula Active_Day =`(G2-F2)+1`  
     `Taxa`: bisa berupa dropdown Blank, Human, Mammal, Other  
     `CommonName`: berupa dropdown nama jenis satwa yang diperoleh  
     `Independent Event`: Sebentar, ini agak ribet
 
-11. Pilih semua data (Ctrl+A), klik `Data > Filter`
+12. Pilih semua data (Ctrl+A), klik `Data > Filter`
 
-12. Ubah format tanggal yyyy-mm-dd menjadi dd/mm/yyyy agar bisa disortir dari oldest to newest:
+13. Ubah format tanggal yyyy-mm-dd menjadi dd/mm/yyyy agar bisa disortir dari oldest to newest:
     Blok kolom Tanggal > Data > Text to Columns  
 
-13. Sortir multikolom:  
+14. Sortir multikolom:  
     Klik salah satu cell  
     Home > Sort > Custom > isi dan add level  
     Urutkan data dengan urutan seperti ini:  
