@@ -16,10 +16,11 @@ Install program Rstudio dari https://posit.co/downloads, R dari https://cran.r-p
    `dplyr`: untuk mengolah dan manipulasi data (filter baris, pilih kolom, ngitung ringkasan, nggabungin tabel)  
    `tidyr`: untuk merapikan struktur tabel, memecah/nggabungin kolom  
    `readxl`: untuk membaca file Excel
+    ![Run](images/Run.png)
 
-3. Bisa juga install dari toolbar `Tools > Install Packages` dan ketik tiap package yang dibutuhkan
+4. Bisa juga install dari toolbar `Tools > Install Packages` dan ketik tiap package yang dibutuhkan
 
-4. Panggil packages yang akan diperlukan selama menulis script
+5. Panggil packages yang akan diperlukan selama menulis script
    ```r
    library(camtrapR)  
    library(exiftoolr)
@@ -32,7 +33,7 @@ Install program Rstudio dari https://posit.co/downloads, R dari https://cran.r-p
    library(lubridate)  
    ```
 
-5. Panggil folder yang akan diekstrak metadata tiap filenya  
+6. Panggil folder yang akan diekstrak metadata tiap filenya  
    ```r
    folder_path <- "F:/CT Pendataan Fauna SM. Siranggas/Oktober"
    file_list <- list.files(folder_path, pattern = "\\.AVI$", full.names = TRUE, recursive = TRUE, ignore.case = TRUE)
