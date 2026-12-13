@@ -1,7 +1,7 @@
 # camtrap2026
 Jurnal belajar FAR selama manage data hasil camera trap di Siranggas (November-Desember 2026)
 
-Install program Rstudio dari https://posit.co/downloads dan R dari https://cran.r-project.org/bin/windows/base/, lanjut buka program Rstudio
+Install program Rstudio dari https://posit.co/downloads, R dari https://cran.r-project.org/bin/windows/base/, dan RTools dari https://cran.r-project.org/bin/windows/Rtools/, lanjut buka program Rstudio
 
 1. Buat project `File > New Project > New Directory`
 
@@ -38,7 +38,7 @@ Install program Rstudio dari https://posit.co/downloads dan R dari https://cran.
    file_list <- list.files(folder_path, pattern = "\\.AVI$", full.names = TRUE, recursive = TRUE, ignore.case = TRUE)
    list.files("F:/CT Pendataan Fauna SM. Siranggas/Oktober")
    ```
-   Sesuaikan folder path dengan situasi aktual di laptop masing-masing ya
+   Sesuaikan folder path dengan lokasi aktual di laptop masing-masing ya
    
 6. Mulai ekstraksi metadata tiap file  
    ```r
